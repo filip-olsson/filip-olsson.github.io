@@ -1,0 +1,103 @@
+/* How the page looks. Leave this file alone when you update the text.
+   The typefaces are Source Serif and Source Sans (SIL Open Font License, https://scripts.sil.org/OFL). */
+
+@font-face { font-family: "Source Serif"; src: url("source-serif.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "Source Sans"; src: url("source-sans.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Source Sans"; src: url("source-sans-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+
+:root {
+  --ink: #1b1c1e;    /* text and headings */
+  --soft: #5f636a;   /* journals, co-authors, years */
+  --blue: #1a4fa0;   /* links, and only links */
+  --green: #e6ede5;  /* background behind Research */
+  --mark: #cfdfcc;   /* a stronger green for small marks */
+  --side: max(32px, calc((100% - 1060px) / 2));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #fff; color: var(--ink); font: 18px/1.6 "Source Sans", "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+ul { list-style: none; }
+h1, h2, h3, .intro { font-family: "Source Serif", Georgia, serif; }
+h1, h2, h3 { font-weight: 600; }
+h2 { width: fit-content; font-size: 1.65rem; line-height: 1.25; }
+h3 { font-size: 1.2rem; line-height: 1.35; }
+
+/* Menu */
+nav { position: sticky; top: 0; z-index: 1; display: flex; gap: 30px; padding: 15px var(--side); overflow-x: auto; scrollbar-width: none; background: #fff; border-bottom: 1px solid #dfe3de; font-size: 17px; line-height: 1.3; white-space: nowrap; }
+nav a { color: var(--ink); }
+nav a:hover { color: var(--blue); }
+section { scroll-margin-top: 84px; }
+.research { scroll-margin-top: 52px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Top */
+header { display: flex; align-items: center; gap: 56px; padding: 56px var(--side) 60px; }
+.photo { order: 2; flex: none; width: 230px; height: 288px; margin-left: auto; object-fit: cover; }
+h1 { font-size: 3.5rem; line-height: 1.08; letter-spacing: -0.015em; }
+.role { margin-top: 12px; font-size: 17px; line-height: 1.55; color: var(--soft); }
+.intro { max-width: 900px; margin-top: 24px; font-size: 1.3rem; line-height: 1.52; text-wrap: pretty; }
+.intro + .role { margin-top: 18px; text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 24px; }
+
+/* Research */
+.research { padding: 54px var(--side) 62px; background: var(--green); }
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 38px 72px; margin-top: 26px; }
+.themes p { margin-top: 7px; text-wrap: pretty; }
+.themes a { text-decoration: underline 1px #8fa9d2; text-underline-offset: 0.22em; }
+.themes a:hover { text-decoration-color: currentColor; }
+
+/* Lists */
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; padding: 58px var(--side) 100px; }
+.column section + section { margin-top: 60px; }
+.lists ul { margin-top: 20px; }
+.lists li { line-height: 1.5; text-wrap: pretty; }
+.lists li + li { margin-top: 17px; }
+.lists li p, .note { color: var(--soft); }
+.note { margin-top: 10px; line-height: 1.5; text-wrap: pretty; }
+.lists section:target h2 { background: linear-gradient(var(--mark), var(--mark)) 0 88% / 100% 0.34em no-repeat; }  /* the part you jumped to */
+
+/* Small labels: status of a paper (to the right), amount of a grant (below) */
+.labels li { position: relative; padding-right: 128px; }
+.labels li > span { position: absolute; top: 2px; right: 0; padding: 2px 9px 3px; border-radius: 3px; background: #eceeec; font-size: 14.5px; line-height: 1.3; white-space: nowrap; }
+.labels li > .rr { background: var(--mark); }
+.amounts li > span { display: table; margin-top: 6px; padding: 2px 9px 3px; border-radius: 3px; background: #eceeec; font-size: 14.5px; line-height: 1.3; }
+.labels details p { margin-right: -128px; }
+.lists h3 { margin-top: 28px; font-size: 1.12rem; }
+.lists .small { margin-top: 8px; }
+.lists .small li + li { margin-top: 5px; }
+
+/* Summaries that open when you click */
+summary { display: flex; flex-wrap: wrap; column-gap: 12px; list-style: none; color: var(--soft); cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary b { font-weight: 400; color: var(--blue); white-space: nowrap; }
+summary b::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 2px 3px 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+details[open] summary b::after { margin-bottom: 0; transform: rotate(225deg); }
+summary:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+.lists details p { margin-top: 8px; margin-bottom: 6px; padding-left: 16px; border-left: 3px solid var(--mark); color: var(--ink); }
+
+/* Phones and narrow windows: one column */
+@media (max-width: 860px) {
+  :root { --side: 24px; }
+  body { font-size: 17px; }
+  nav { gap: 22px; padding-top: 13px; padding-bottom: 13px; font-size: 16px; }
+  section { scroll-margin-top: 74px; }
+  header { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: 0 20px; align-items: start; padding-top: 32px; padding-bottom: 40px; }
+  header div { display: contents; }
+  .photo { order: 0; grid-area: 1 / 2 / 3 / 3; width: 116px; height: 145px; margin: 6px 0 0; }
+  h1, .role { grid-column: 1; }
+  .intro, .intro + .role, .links { grid-column: 1 / -1; }
+  h1 { font-size: 2.6rem; }
+  .role { font-size: 16px; }
+  .intro { font-size: 1.24rem; }
+  .research { padding-top: 40px; padding-bottom: 46px; }
+  .themes { grid-template-columns: 1fr; gap: 30px; }
+  .lists { display: flex; flex-direction: column; gap: 52px; padding-top: 44px; padding-bottom: 72px; }
+  .column { display: contents; }
+  .labels li { padding-right: 0; }
+  .labels li > span { position: static; display: table; margin-bottom: 4px; }
+  .labels details p { margin-right: 0; }
+  .column section + section { margin-top: 0; }
+  .one { order: 1; } .two { order: 2; } .three { order: 3; } .four { order: 4; } .five { order: 5; } .six { order: 6; } .seven { order: 7; }
+}
